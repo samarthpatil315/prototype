@@ -23,7 +23,7 @@ NS = {
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 }
 EMU = 914400
-DPI = 120
+DPI = int(os.environ.get("RENDER_DPI", "120"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 FS = os.path.join(HERE, "..", "node_modules", "@fontsource")
 FONTS = {
@@ -39,6 +39,32 @@ FONTS = {
     ("Courier New", True, False): "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
 }
 _font_cache = {}
+_cmap_cache = {}
+FALLBACK = {False: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", True: "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"}
+
+
+def has_glyph(f, ch):
+    """True if the PIL font f has a glyph for ch (uses the font file's cmap)."""
+    path = f.path
+    if path not in _cmap_cache:
+        from fontTools.ttLib import TTFont
+        _cmap_cache[path] = set(TTFont(path).getBestCmap())
+    return ord(ch) in _cmap_cache[path]
+
+
+def segments(txt, f, bold):
+    """Split txt into (text, font) runs, falling back to DejaVu for missing glyphs (e.g. arrows)."""
+    out, cur, cur_f = [], "", f
+    for ch in txt:
+        g = f if ch.isspace() or has_glyph(f, ch) else ImageFont.truetype(FALLBACK[bold], f.size)
+        if cur and g.path != cur_f.path:
+            out.append((cur, cur_f))
+            cur = ""
+        cur_f = g
+        cur += ch
+    if cur:
+        out.append((cur, cur_f))
+    return out
 
 
 def font(face, bold, italic, px):
@@ -284,9 +310,10 @@ class Renderer:
                 txt = rn.findtext("a:t", default="", namespaces=NS)
                 if ln_ == "fld":
                     txt = str(idx + 1)
-                for i, part in enumerate(re.split(r"(\s+)", txt)):
+                for part in re.split(r"(\s+)", txt):
                     if part:
-                        words.append((part, f, col, spc))
+                        for seg, sf in segments(part, f, bold):
+                            words.append((seg, sf, col, spc))
             if not words:
                 end = p.find("a:endParaRPr", NS)
                 sz = int(end.get("sz", 1800)) / 100 if end is not None else 18

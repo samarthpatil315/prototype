@@ -6,6 +6,7 @@ Presenter: Samarth Nitin Patil · Class XII Science · S.M. Lohia Junior College
 | File | What it is |
 |---|---|
 | `The-Future-Is-Now.pptx` | The editable 16:9 deck. Open it in PowerPoint, Keynote or Google Slides. Spoken-Marathi speaker notes are on every slide. |
+| `The-Future-Is-Now.pdf` | PDF copy of the deck (25 pages, 16:9, 200 DPI). Use it for sharing, printing or backup. Videos and speaker notes are only in the `.pptx`. |
 | `SCRIPT.md` | Production script for each slide: exact on-screen text, main visual, image and video prompts, Marathi notes, practical example, transition, and references. |
 | `preview.jpg` | Contact sheet of all 25 slides. |
 
@@ -21,11 +22,12 @@ The deck follows the **pptx skill** from [`anthropics/skills`](https://github.co
 ```bash
 cd presentation
 npm install
-pip install python-pptx lxml defusedxml Pillow
+pip install python-pptx lxml defusedxml Pillow fonttools img2pdf
 npm run assets     # crop the AI images and render the gradient overlays
 npm run build      # build the .pptx and regenerate SCRIPT.md
 npm run validate   # the skill's validator
 npm run render     # PNG renders + overflow report in qa/renders/
+npm run pdf        # export The-Future-Is-Now.pdf
 ```
 Edit the slide text and layout in `build.js`. Edit the speaker notes, visuals and prompts in `content.js`. Edit the sources in `references.js`.
 

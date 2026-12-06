@@ -1,12 +1,13 @@
 {
   "name": "future-is-now-deck",
   "private": true,
-  "description": "THE FUTURE IS NOW — 25-slide cinematic AI & robotics presentation (pptxgenjs + anthropics/skills pptx skill)",
+  "description": "THE FUTURE IS NOW \u2014 25-slide cinematic AI & robotics presentation (pptxgenjs + anthropics/skills pptx skill)",
   "scripts": {
     "assets": "node prep-assets.js",
     "build": "node build.js && python3 qa/make_script.py",
     "validate": "python3 skill/office/validate.py The-Future-Is-Now.pptx",
-    "render": "python3 qa/render.py The-Future-Is-Now.pptx qa/renders"
+    "render": "python3 qa/render.py The-Future-Is-Now.pptx qa/renders",
+    "pdf": "python3 qa/make_pdf.py 200"
   },
   "dependencies": {
     "jszip": "^3.10.2",
