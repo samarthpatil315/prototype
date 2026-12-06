@@ -2,7 +2,8 @@
 
 LibreOffice isn't available in this environment, so each slide is rendered with
 qa/render.py at high resolution and the images are packed into a PDF with exact
-13.333 x 7.5 in pages.
+13.333 x 7.5 in pages. The PDF opens in full-screen presentation mode (one slide
+per screen, fade transitions) in viewers that support it, e.g. Adobe Acrobat.
 
 Usage: python3 qa/make_pdf.py [dpi]
 """
@@ -30,6 +31,32 @@ for i in range(len(deck.slides)):
     rd.render(i).save(buf, format="JPEG", quality=90, optimize=True, dpi=(DPI, DPI))
     pages.append(buf.getvalue())
 
+def make_presentation_mode(path):
+    """Open in full-screen slideshow mode, one slide per screen, with fade transitions."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import ArrayObject, BooleanObject, DictionaryObject, FloatObject, NameObject
+
+    reader = PdfReader(path)
+    writer = PdfWriter(clone_from=reader)
+    for page in writer.pages:
+        page[NameObject("/Trans")] = DictionaryObject({
+            NameObject("/Type"): NameObject("/Trans"),
+            NameObject("/S"): NameObject("/Fade"),
+            NameObject("/D"): FloatObject(0.6),
+        })
+    root = writer._root_object
+    root[NameObject("/PageMode")] = NameObject("/FullScreen")
+    root[NameObject("/PageLayout")] = NameObject("/SinglePage")
+    root[NameObject("/ViewerPreferences")] = DictionaryObject({
+        NameObject("/NonFullScreenPageMode"): NameObject("/UseThumbs"),
+        NameObject("/DisplayDocTitle"): BooleanObject(True),
+    })
+    root[NameObject("/OpenAction")] = ArrayObject([writer.pages[0].indirect_reference, NameObject("/Fit")])
+    writer.add_metadata(reader.metadata or {})
+    with open(path, "wb") as f:
+        writer.write(f)
+
+
 layout = img2pdf.get_layout_fun((img2pdf.in_to_pt(deck.cx / 914400), img2pdf.in_to_pt(deck.cy / 914400)))
 with open(OUT, "wb") as f:
     f.write(img2pdf.convert(
@@ -40,5 +67,6 @@ with open(OUT, "wb") as f:
         subject="S.M. Lohia Junior College, Kolhapur",
         creator="presentation/qa/make_pdf.py",
     ))
+make_presentation_mode(OUT)
 print(f"wrote {OUT} ({len(pages)} pages, {os.path.getsize(OUT) / 1e6:.1f} MB)")
 print("\n".join(rd.issues) or "no overflow/edge issues detected")

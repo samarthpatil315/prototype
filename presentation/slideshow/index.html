@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070D">
+  <title>The Future Is Now — Samarth Nitin Patil</title>
+  <style>
+    :root { --bg: #05070D; --navy: #0A1328; --card: #0F1D3A; --line: #1E3566; --blue: #2F8CFF; --cyan: #22D3EE; --muted: #A7B4CF; --white: #fff; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--white); font-family: Calibri, "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", Arial, sans-serif; overflow: hidden; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    .app { display: grid; grid-template-columns: 1fr; height: 100%; }
+    .app.notes-open { grid-template-columns: 1fr minmax(320px, 34%); }
+
+    .stage { position: relative; display: grid; place-items: center; min-width: 0; padding: 24px 24px 72px; }
+    .viewport { position: relative; width: min(100%, calc((100vh - 96px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(47,140,255,.18); background: #000; }
+    .viewport img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .6s ease; user-select: none; -webkit-user-drag: none; }
+    .viewport img.active { opacity: 1; }
+    .click-left, .click-right { position: absolute; top: 0; bottom: 0; width: 30%; z-index: 2; cursor: pointer; }
+    .click-left { left: 0; } .click-right { right: 0; width: 70%; }
+
+    .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 14px 24px; transition: opacity .3s; }
+    .progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255,255,255,.06); }
+    .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width .4s ease; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--navy); font-size: 14px; }
+    .btn:hover { border-color: var(--cyan); }
+    .btn[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+    .btn kbd { font: 12px/1 ui-monospace, monospace; padding: 3px 6px; border-radius: 4px; background: rgba(255,255,255,.08); color: var(--muted); }
+    .counter { margin: 0 auto; font-size: 14px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .counter b { color: var(--white); }
+    .fs .bar { opacity: 0; } .fs .bar:hover, .fs.mouse .bar { opacity: 1; }
+    .fs .stage { padding: 0; } .fs .viewport { width: min(100vw, calc(100vh * 16 / 9)); border-radius: 0; box-shadow: none; }
+
+    .notes { display: none; flex-direction: column; min-width: 0; border-left: 1px solid var(--line); background: linear-gradient(180deg, #0A1328, #05070D); }
+    .notes-open .notes { display: flex; }
+    .notes header { padding: 20px 24px 14px; border-bottom: 1px solid var(--line); }
+    .notes .kicker { margin: 0 0 6px; color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .notes h2 { margin: 0; font: 700 22px/1.25 Arial, sans-serif; }
+    .notes .body { flex: 1; overflow-y: auto; padding: 18px 24px 24px; font-size: 17px; line-height: 1.7; }
+    .notes .say { white-space: pre-wrap; }
+    .notes .label { margin: 20px 0 6px; color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .notes .box { padding: 12px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+    .notes .next { display: flex; gap: 12px; align-items: center; padding: 14px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .notes .next img { width: 128px; aspect-ratio: 16/9; border-radius: 6px; border: 1px solid var(--line); }
+    .timer { margin-left: auto; font: 600 18px ui-monospace, monospace; color: var(--white); }
+
+    .grid { position: fixed; inset: 0; z-index: 20; display: none; overflow-y: auto; padding: 32px; background: rgba(5,7,13,.97); }
+    .grid.open { display: block; }
+    .grid h2 { margin: 0 0 20px; font: 700 20px Arial, sans-serif; }
+    .grid ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+    .grid button { width: 100%; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; text-align: left; }
+    .grid button.current { border-color: var(--cyan); }
+    .grid img { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 6px; }
+    .grid span { display: block; padding: 6px 4px; font-size: 13px; color: var(--muted); }
+
+    .help { position: fixed; left: 50%; top: 24px; z-index: 10; transform: translateX(-50%); padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(10,19,40,.92); color: var(--muted); font-size: 13px; transition: opacity .6s; pointer-events: none; }
+    .help.hide { opacity: 0; }
+
+    @media (max-width: 760px) {
+      .app.notes-open { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .notes-open .notes { border-left: 0; border-top: 1px solid var(--line); }
+      .stage { padding: 12px 12px 64px; }
+      .btn .lbl, .btn kbd { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <main class="stage" aria-label="Slideshow">
+      <div class="viewport" id="viewport" role="img" aria-live="polite">
+        <div class="click-left" id="prevZone" title="Previous"></div>
+        <div class="click-right" id="nextZone" title="Next"></div>
+      </div>
+      <div class="bar" id="bar">
+        <div class="progress"><span id="progress"></span></div>
+        <button class="btn" id="prevBtn" aria-label="Previous slide">‹ <span class="lbl">Prev</span></button>
+        <button class="btn" id="nextBtn" aria-label="Next slide"><span class="lbl">Next</span> ›</button>
+        <div class="counter" id="counter"></div>
+        <button class="btn" id="gridBtn" aria-pressed="false"><span class="lbl">Overview</span> <kbd>G</kbd></button>
+        <button class="btn" id="notesBtn" aria-pressed="false"><span class="lbl">Notes</span> <kbd>N</kbd></button>
+        <button class="btn" id="fsBtn"><span class="lbl">Present</span> <kbd>F</kbd></button>
+      </div>
+    </main>
+
+    <aside class="notes" id="notes" aria-label="Speaker notes">
+      <header>
+        <p class="kicker" id="nChapter"></p>
+        <h2 id="nTitle"></h2>
+      </header>
+      <div class="body" lang="mr">
+        <div class="say" id="nSay"></div>
+        <p class="label">उदाहरण · Example</p>
+        <div class="box" id="nExample"></div>
+        <p class="label">पुढे · Transition</p>
+        <div class="box" id="nTransition"></div>
+      </div>
+      <div class="next"><img id="nNextImg" alt=""><span id="nNextTitle"></span><span class="timer" id="timer" title="Click to reset">00:00</span></div>
+    </aside>
+  </div>
+
+  <div class="grid" id="grid" role="dialog" aria-label="Slide overview">
+    <h2>All slides</h2>
+    <ol id="gridList"></ol>
+  </div>
+  <div class="help" id="help">← → or click to move · F full screen · N speaker notes · G overview</div>
+
+  <script src="notes.js"></script>
+  <script>
+    const deck = window.DECK || [];
+    const N = deck.length || 25;
+    const src = (i) => `slides/slide-${String(i + 1).padStart(2, "0")}.jpg`;
+    const $ = (id) => document.getElementById(id);
+    const vp = $("viewport"), app = $("app");
+    let cur = 0;
+
+    const imgs = Array.from({ length: N }, (_, i) => {
+      const im = new Image();
+      im.alt = deck[i] ? `Slide ${i + 1}: ${deck[i].title}` : `Slide ${i + 1}`;
+      im.decoding = "async";
+      if (i < 3) im.src = src(i);
+      vp.appendChild(im);
+      return im;
+    });
+
+    function load(i) { if (i >= 0 && i < N && !imgs[i].src) imgs[i].src = src(i); }
+
+    function show(i, push = true) {
+      cur = Math.max(0, Math.min(N - 1, i));
+      [cur, cur + 1, cur + 2, cur - 1].forEach(load);
+      imgs.forEach((im, k) => im.classList.toggle("active", k === cur));
+      const d = deck[cur] || { title: "", chapter: "" };
+      $("counter").innerHTML = `<b>${cur + 1}</b> / ${N} &nbsp;·&nbsp; ${d.title}`;
+      $("progress").style.width = `${((cur + 1) / N) * 100}%`;
+      $("nChapter").textContent = `Slide ${cur + 1} · ${d.chapter}`;
+      $("nTitle").textContent = d.title;
+      $("nSay").textContent = d.say || "";
+      $("nExample").textContent = d.example || "";
+      $("nTransition").textContent = d.transition || "";
+      const nx = cur + 1 < N ? cur + 1 : null;
+      $("nNextImg").src = nx !== null ? src(nx) : src(cur);
+      $("nNextTitle").textContent = nx !== null ? `Next: ${deck[nx]?.title || ""}` : "End of presentation";
+      document.querySelectorAll("#gridList button").forEach((b, k) => b.classList.toggle("current", k === cur));
+      if (push) history.replaceState(null, "", `#${cur + 1}`);
+    }
+    const next = () => show(cur + 1), prev = () => show(cur - 1);
+
+    // overview grid
+    deck.forEach((d, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<button><img loading="lazy" src="${src(i)}" alt=""><span>${i + 1}. ${d.title}</span></button>`;
+      li.firstChild.onclick = () => { show(i); toggleGrid(false); };
+      $("gridList").appendChild(li);
+    });
+    function toggleGrid(force) {
+      const open = $("grid").classList.toggle("open", force);
+      $("gridBtn").setAttribute("aria-pressed", open);
+    }
+    function toggleNotes() {
+      const open = app.classList.toggle("notes-open");
+      $("notesBtn").setAttribute("aria-pressed", open);
+    }
+    function toggleFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+    document.addEventListener("fullscreenchange", () => document.body.classList.toggle("fs", !!document.fullscreenElement));
+    let mt; document.addEventListener("mousemove", () => { document.body.classList.add("mouse"); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove("mouse"), 1800); });
+
+    $("nextBtn").onclick = next; $("prevBtn").onclick = prev;
+    $("nextZone").onclick = next; $("prevZone").onclick = prev;
+    $("notesBtn").onclick = toggleNotes; $("gridBtn").onclick = () => toggleGrid();
+    $("fsBtn").onclick = toggleFs;
+
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+      else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+      else if (k === "Home") show(0);
+      else if (k === "End") show(N - 1);
+      else if (k === "f" || k === "F") toggleFs();
+      else if (k === "n" || k === "N") toggleNotes();
+      else if (k === "g" || k === "G" || (k === "Escape" && $("grid").classList.contains("open"))) toggleGrid();
+      else if (/^[0-9]$/.test(k)) { // type a slide number quickly, e.g. 1 then 7
+        clearTimeout(window._numT); window._num = (window._num || "") + k;
+        window._numT = setTimeout(() => { show(parseInt(window._num, 10) - 1); window._num = ""; }, 600);
+      }
+    });
+
+    // swipe
+    let sx = null;
+    vp.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    vp.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); sx = null; });
+
+    // presenter timer
+    let t0 = Date.now();
+    setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("timer").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }, 1000);
+    $("timer").onclick = () => { t0 = Date.now(); };
+
+    setTimeout(() => $("help").classList.add("hide"), 4500);
+    show((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
+  </script>
+</body>
+</html>

@@ -7,7 +7,9 @@
     "build": "node build.js && python3 qa/make_script.py",
     "validate": "python3 skill/office/validate.py The-Future-Is-Now.pptx",
     "render": "python3 qa/render.py The-Future-Is-Now.pptx qa/renders",
-    "pdf": "python3 qa/make_pdf.py 200"
+    "pdf": "python3 qa/make_pdf.py 200",
+    "slideshow": "python3 qa/make_slideshow.py",
+    "present": "python3 -m http.server 8080 --bind 0.0.0.0 --directory slideshow"
   },
   "dependencies": {
     "jszip": "^3.10.2",

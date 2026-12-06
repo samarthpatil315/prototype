@@ -6,7 +6,8 @@ Presenter: Samarth Nitin Patil · Class XII Science · S.M. Lohia Junior College
 | File | What it is |
 |---|---|
 | `The-Future-Is-Now.pptx` | The editable 16:9 deck. Open it in PowerPoint, Keynote or Google Slides. Spoken-Marathi speaker notes are on every slide. |
-| `The-Future-Is-Now.pdf` | PDF copy of the deck (25 pages, 16:9, 200 DPI). Use it for sharing, printing or backup. Videos and speaker notes are only in the `.pptx`. |
+| `The-Future-Is-Now.pdf` | PDF copy of the deck (25 pages, 16:9, 200 DPI). It **opens full-screen like a slideshow**, one slide per screen with fade transitions, in viewers that support this (e.g. Adobe Acrobat; press Esc to leave). Videos and speaker notes are only in the `.pptx`. |
+| `slideshow/index.html` | **Browser slideshow.** Move with ← → or click, F for full screen, N for speaker notes (Marathi notes, next-slide preview and a timer), G for an overview of all slides. Works offline: open the file, or run `npm run present`. |
 | `SCRIPT.md` | Production script for each slide: exact on-screen text, main visual, image and video prompts, Marathi notes, practical example, transition, and references. |
 | `preview.jpg` | Contact sheet of all 25 slides. |
 
@@ -27,7 +28,9 @@ npm run assets     # crop the AI images and render the gradient overlays
 npm run build      # build the .pptx and regenerate SCRIPT.md
 npm run validate   # the skill's validator
 npm run render     # PNG renders + overflow report in qa/renders/
-npm run pdf        # export The-Future-Is-Now.pdf
+npm run pdf        # export The-Future-Is-Now.pdf (opens full-screen)
+npm run slideshow  # rebuild slideshow/ images + notes
+npm run present    # serve the slideshow on http://localhost:8080
 ```
 Edit the slide text and layout in `build.js`. Edit the speaker notes, visuals and prompts in `content.js`. Edit the sources in `references.js`.
 
