@@ -1,0 +1,19 @@
+{
+  "_note": "Faculty directory. The college's real names, qualifications and portraits have not yet been supplied, so each card renders a clearly marked content slot instead of invented details. Replace the strings below and add a WebP portrait (600x800) under assets/img/web/, then update `photo`.",
+  "principal": {
+    "name": "[TO BE PROVIDED]",
+    "qualification": "[TO BE PROVIDED]",
+    "message": "[TO BE PROVIDED]",
+    "photo": null
+  },
+  "faculty": [
+    { "department": "Physics", "role": "Head of Department", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "Chemistry", "role": "Head of Department", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "Biology", "role": "Lecturer", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "Mathematics", "role": "Head of Department", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "English", "role": "Lecturer", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "Accountancy", "role": "Head of Department", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "Economics", "role": "Lecturer", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null },
+    { "department": "MCVC — Office Management", "role": "Vocational Instructor", "name": "[TO BE PROVIDED]", "qualification": "[TO BE PROVIDED]", "experience": "[TO BE PROVIDED]", "photo": null }
+  ]
+}

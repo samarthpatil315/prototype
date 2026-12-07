@@ -1,0 +1,51 @@
+---
+{
+  "title": "Events calendar — exams, PTMs and college events | S.M. Lohia Junior College",
+  "description": "The academic calendar of Sou. S.M. Lohia Junior College, Kolhapur: unit tests, HSC board exams, PTMs, sports day, annual day and admission rounds, month by month.",
+  "mode": "info",
+  "nav": "events"
+}
+---
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="page-head__inner">
+      <p class="eyebrow">Events calendar · {{ADMISSION_YEAR}}</p>
+      <h1>The year, month by month.</h1>
+      <p class="page-head__standfirst">Unit tests, board examinations, parent–teacher meetings, sports day, the annual day and admission rounds. Dates marked “to be announced” are set by the office or the state board closer to the month.</p>
+      <div class="page-head__meta">
+        <span><span class="dot dot--blue" aria-hidden="true"></span> Academic year {{ADMISSION_YEAR}}</span>
+        <span><span class="dot dot--green" aria-hidden="true"></span> 7 months listed</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter calendar">
+      <div class="filters__group">
+        <p class="field__label" id="event-filter-label">Show</p>
+        <div class="chips" role="group" aria-labelledby="event-filter-label">
+          <button type="button" class="chip" data-event-filter="all" aria-pressed="true">Everything</button>
+          <button type="button" class="chip" data-event-filter="Exam" aria-pressed="false">Exams</button>
+          <button type="button" class="chip" data-event-filter="PTM" aria-pressed="false">PTMs</button>
+          <button type="button" class="chip" data-event-filter="Sports" aria-pressed="false">Sports</button>
+          <button type="button" class="chip" data-event-filter="Cultural" aria-pressed="false">Cultural</button>
+          <button type="button" class="chip" data-event-filter="Admission" aria-pressed="false">Admissions</button>
+        </div>
+      </div>
+      <p class="filters__count">Dates confirmed by the office only</p>
+    </div>
+
+    <div class="calendar mt-3" data-calendar>
+      {{EVENTS_CALENDAR}}
+    </div>
+    <p class="empty-state" data-events-empty hidden>Nothing in that category for the months listed.</p>
+
+    <div class="callout mt-4">
+      <strong>Dates on this page are indicative.</strong>
+      <p>Examination dates are set by the Maharashtra State Board; internal dates are set by the college office. Confirm any date that matters with the office on <a class="text-link" href="tel:{{PHONE_HREF}}">{{PHONE}}</a> before making arrangements.</p>
+    </div>
+  </div>
+</section>

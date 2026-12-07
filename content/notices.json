@@ -1,0 +1,77 @@
+{
+  "_note": "This is the notice board. Add, edit or remove entries here, then run `npm run build`. Newest entries first. `date` must be YYYY-MM-DD. category must be one of: Exam, Event, General, Urgent, Admission. `file` is a PDF inside assets/downloads/. Set \"demo\": true entries are sample content and are flagged as such on the site.",
+  "notices": [
+    {
+      "date": "2026-12-04",
+      "category": "Exam",
+      "title": "Preliminary examination timetable — Std. XII",
+      "summary": "The draft timetable for the Std. XII preliminary examinations is now on the board. Confirm the subject slots with your class teacher.",
+      "file": "assets/downloads/notice-preliminary-examination-timetable-std-xii.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-11-28",
+      "category": "Admission",
+      "title": "FYJC CAP — reporting window and documents",
+      "summary": "Allotted candidates must report to the college office with the original documents listed on the Admissions page.",
+      "file": "assets/downloads/notice-fyjc-cap-round-iv-reporting-window-and-documents.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-11-20",
+      "category": "Event",
+      "title": "Annual sports meet — participation forms",
+      "summary": "Forms are available with the sports department. Hockey, athletics, kabaddi and volleyball trials begin after the last period.",
+      "file": "assets/downloads/notice-annual-sports-meet-participation-forms.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-11-12",
+      "category": "General",
+      "title": "Library — new arrivals, November",
+      "summary": "A fresh set of reference titles has been added to the reading room. The library remains open through the lunch break.",
+      "file": "assets/downloads/notice-library-new-arrivals-november.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-10-30",
+      "category": "Urgent",
+      "title": "Photo-consent forms due — Std. XI",
+      "summary": "Parents are requested to return the signed photo-consent form. Students without a submitted form will not appear in college publications.",
+      "file": "assets/downloads/notice-photo-consent-forms-due-std-xi.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-10-18",
+      "category": "Event",
+      "title": "Youth Parliament — registration open",
+      "summary": "Registration for the college Youth Parliament is open to Std. XI and XII students. Speak to the Department of Political Science.",
+      "file": "assets/downloads/notice-youth-parliament-registration-open.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-10-05",
+      "category": "Exam",
+      "title": "Unit test results — Std. XI Commerce",
+      "summary": "Mark sheets are available from the class teacher. Parents may review answer scripts on the next PTM.",
+      "file": "assets/downloads/notice-unit-test-results-std-xi-commerce.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    },
+    {
+      "date": "2026-09-22",
+      "category": "General",
+      "title": "Scholarship applications — MahaDBT portal",
+      "summary": "Eligible students of Std. XI and XII may apply on the state scholarship portal. The office assists with document uploads.",
+      "file": "assets/downloads/notice-scholarship-applications-mahadbt-portal.pdf",
+      "pages": "1 page · 3 KB",
+      "demo": true
+    }
+  ]
+}

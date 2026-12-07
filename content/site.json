@@ -1,0 +1,24 @@
+{
+  "_note": "Site settings used by the build script and the browser. Keep phone and address exactly as supplied by the college.",
+  "name": "Sou. S.M. Lohia Junior College",
+  "shortName": "S.M. Lohia Junior College",
+  "society": "The New Education Society, Kolhapur",
+  "address": {
+    "line1": "New Education Society, Petala",
+    "line2": "New Mahadwar Road",
+    "city": "Kolhapur",
+    "state": "Maharashtra",
+    "pin": "416012",
+    "country": "India"
+  },
+  "phone": "0231-2625228",
+  "phoneHref": "+912312625228",
+  "societyWebsite": "https://neskolhapur.com",
+  "capPortal": "https://mahafyjcadmissions.in",
+  "mapEmbed": "https://www.google.com/maps?q=New+Education+Society+Petala+New+Mahadwar+Road+Kolhapur+416012&output=embed",
+  "mapLink": "https://www.google.com/maps/dir/?api=1&destination=New+Education+Society+Petala+New+Mahadwar+Road+Kolhapur+416012",
+  "whatsappNumber": "",
+  "formspreeEndpoint": "",
+  "admissionYear": "2027–28",
+  "brandShort": "S.M. Lohia"
+}

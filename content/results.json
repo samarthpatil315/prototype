@@ -1,0 +1,53 @@
+{
+  "_note": "Only verified results belong here. Leave a field as [TO BE PROVIDED] rather than estimating. `pass` is the HSC pass percentage for that year and stream.",
+  "pass_rates": [
+    { "year": 2026, "stream": "Science", "pass": "[TO BE PROVIDED]", "note": "Awaiting the board's result gazette." },
+    { "year": 2026, "stream": "Commerce", "pass": "[TO BE PROVIDED]", "note": "Awaiting the board's result gazette." },
+    { "year": 2026, "stream": "Arts", "pass": "[TO BE PROVIDED]", "note": "Awaiting the board's result gazette." },
+    { "year": 2025, "stream": "Science", "pass": "[TO BE PROVIDED]", "note": "Office record required." },
+    { "year": 2025, "stream": "Commerce", "pass": "[TO BE PROVIDED]", "note": "Office record required." },
+    { "year": 2025, "stream": "Arts", "pass": "[TO BE PROVIDED]", "note": "Office record required." }
+  ],
+  "toppers": [
+    {
+      "year": 2026,
+      "stream": "Science",
+      "name": "Sharvari Vijay Potdar",
+      "percentage": 88.0,
+      "distinction": "Science topper",
+      "published": true
+    },
+    {
+      "year": 2026,
+      "stream": "Commerce",
+      "name": "[TO BE PROVIDED]",
+      "percentage": null,
+      "distinction": "Commerce topper",
+      "published": false
+    },
+    {
+      "year": 2026,
+      "stream": "Arts",
+      "name": "[TO BE PROVIDED]",
+      "percentage": null,
+      "distinction": "Arts topper",
+      "published": false
+    },
+    {
+      "year": 2019,
+      "stream": "Science",
+      "name": "Akolkar Madhura Rajendra",
+      "percentage": 91.69,
+      "distinction": "Science topper",
+      "published": true
+    },
+    {
+      "year": 2010,
+      "stream": "Arts",
+      "name": "Swaroopa Barve",
+      "percentage": null,
+      "distinction": "Arts state topper",
+      "published": true
+    }
+  ]
+}

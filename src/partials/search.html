@@ -1,0 +1,16 @@
+<dialog class="search" id="site-search" aria-labelledby="search-title">
+  <div class="search__head">
+    <h2 id="search-title">Search the college site</h2>
+    <button type="button" class="search__close" data-search-close aria-label="Close search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="search__field">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.4"/><path d="M13 13l4.2 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <label class="sr-only" for="search-input">Search pages, notices, results and people</label>
+    <input id="search-input" type="search" placeholder="Try “cut-off”, “hockey”, “MCVC”, “documents”" autocomplete="off" spellcheck="false">
+    <kbd>Esc</kbd>
+  </div>
+  <p class="search__hint" data-search-hint>Searches every page on this site. Results update as you type.</p>
+  <ul class="search__results" data-search-results></ul>
+</dialog>

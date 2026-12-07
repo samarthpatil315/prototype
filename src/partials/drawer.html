@@ -1,0 +1,45 @@
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__scrim" data-menu-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__top">
+      <p class="drawer__eyebrow" id="drawer-title">Sou. S.M. Lohia Junior College</p>
+      <button type="button" class="drawer__close" data-menu-close aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__body">
+      <section class="drawer__group" aria-labelledby="group-explore">
+        <p class="drawer__label" id="group-explore"><span class="dot dot--cream" aria-hidden="true"></span> Explore the college</p>
+        <ul class="drawer__list drawer__list--serif">
+          <li><a href="index.html" data-nav="home">Home <span>Cover story</span></a></li>
+          <li><a href="about.html" data-nav="about">About <span>Society &amp; history</span></a></li>
+          <li><a href="academics.html" data-nav="academics">Academics <span>Science, Commerce, Arts</span></a></li>
+          <li><a href="campus-life.html" data-nav="campus">Campus Life <span>Sport, festivals, days</span></a></li>
+          <li><a href="achievements.html" data-nav="achievements">Achievements <span>Toppers &amp; alumni</span></a></li>
+          <li><a href="mcvc.html" data-nav="mcvc">MCVC <span>Vocational programme</span></a></li>
+        </ul>
+      </section>
+
+      <section class="drawer__group" aria-labelledby="group-info">
+        <p class="drawer__label" id="group-info"><span class="dot dot--blue" aria-hidden="true"></span> Information &amp; services</p>
+        <ul class="drawer__list drawer__list--sans">
+          <li><a href="admissions.html" data-nav="admissions">Admissions</a></li>
+          <li><a href="notices.html" data-nav="notices">Notice board <span class="count">{{NOTICE_COUNT}}</span></a></li>
+          <li><a href="results.html" data-nav="results">Results</a></li>
+          <li><a href="faculty.html" data-nav="faculty">Faculty</a></li>
+          <li><a href="events.html" data-nav="events">Events calendar</a></li>
+          <li><a href="contact.html" data-nav="contact">Contact</a></li>
+          <li><a href="disclosures.html" data-nav="disclosures">Mandatory disclosures</a></li>
+          <li><a href="accessibility.html" data-nav="accessibility">Accessibility statement</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="drawer__foot">
+      <a class="drawer__phone" href="tel:{{PHONE_HREF}}">{{PHONE}}</a>
+      <p>{{ADDRESS_LINE1}}, {{ADDRESS_LINE2}}, {{ADDRESS_CITY}} {{ADDRESS_PIN}}</p>
+      <a class="btn btn--ochre" href="admissions.html">Admission information</a>
+    </div>
+  </div>
+</div>

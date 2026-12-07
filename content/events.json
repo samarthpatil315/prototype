@@ -1,0 +1,65 @@
+{
+  "_note": "Academic calendar, one entry per month. Use `date` (YYYY-MM-DD) when the date is confirmed; leave it null and the card shows 'Date to be announced'. `kind` must be one of: Exam, PTM, Sports, Cultural, Admission, Holiday, General.",
+  "months": [
+    {
+      "month": "2026-12",
+      "label": "December 2026",
+      "events": [
+        { "date": null, "kind": "Exam", "title": "Unit tests — Std. XI & XII", "detail": "Dates to be announced." },
+        { "date": null, "kind": "Cultural", "title": "Annual Day", "detail": "Rehearsal schedule with the cultural committee." },
+        { "date": null, "kind": "PTM", "title": "Parent–teacher meeting", "detail": "Std. XI and XII, after the unit tests." },
+        { "date": null, "kind": "Sports", "title": "Annual sports meet", "detail": "Hockey, athletics, kabaddi, volleyball." }
+      ]
+    },
+    {
+      "month": "2027-01",
+      "label": "January 2027",
+      "events": [
+        { "date": null, "kind": "General", "title": "College reopens after winter break", "detail": "Timetable to be confirmed by the office." },
+        { "date": null, "kind": "Exam", "title": "Preliminary examinations begin", "detail": "Std. XII, Maharashtra State Board pattern." },
+        { "date": null, "kind": "Admission", "title": "FYJC admission enquiry desk opens", "detail": "Guidance for the 2027–28 CAP rounds." }
+      ]
+    },
+    {
+      "month": "2027-02",
+      "label": "February 2027",
+      "events": [
+        { "date": null, "kind": "Exam", "title": "HSC practical examinations", "detail": "As per the board timetable." },
+        { "date": null, "kind": "Exam", "title": "Std. XI annual examinations", "detail": "Dates to be announced." },
+        { "date": null, "kind": "PTM", "title": "Std. XII board-preparation meeting", "detail": "Parents of Std. XII students." }
+      ]
+    },
+    {
+      "month": "2027-03",
+      "label": "March 2027",
+      "events": [
+        { "date": null, "kind": "Exam", "title": "HSC board examinations", "detail": "As per the MSBSHSE timetable." },
+        { "date": null, "kind": "Cultural", "title": "Farewell for Std. XII", "detail": "Organised by Std. XI students." }
+      ]
+    },
+    {
+      "month": "2027-04",
+      "label": "April 2027",
+      "events": [
+        { "date": null, "kind": "General", "title": "Summer vacation begins", "detail": "Office remains open for admissions." },
+        { "date": null, "kind": "Admission", "title": "FYJC CAP registration", "detail": "Watch the state portal for the exact window." }
+      ]
+    },
+    {
+      "month": "2027-05",
+      "label": "May 2027",
+      "events": [
+        { "date": null, "kind": "Admission", "title": "HSC results and cut-off declaration", "detail": "Cut-offs are published by the state CAP cell." },
+        { "date": null, "kind": "General", "title": "Documents verification desk", "detail": "For candidates allotted to the college." }
+      ]
+    },
+    {
+      "month": "2027-06",
+      "label": "June 2027",
+      "events": [
+        { "date": null, "kind": "Admission", "title": "CAP rounds and reporting", "detail": "Follow each round's reporting window carefully." },
+        { "date": null, "kind": "General", "title": "Std. XI orientation", "detail": "For confirmed admissions." }
+      ]
+    }
+  ]
+}

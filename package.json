@@ -1,0 +1,19 @@
+{
+  "name": "sm-lohia-junior-college",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Sou. S.M. Lohia Junior College, Kolhapur — an editorial, photo-led multi-page site with a utility section for admissions, notices, results and contact.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pdfs": "python3 scripts/make_pdfs.py",
+    "serve": "python3 -m http.server 4173 --bind 0.0.0.0",
+    "start": "npm run build && npm run serve"
+  },
+  "keywords": [
+    "junior-college",
+    "kolhapur",
+    "static-site",
+    "editorial"
+  ],
+  "license": "UNLICENSED"
+}

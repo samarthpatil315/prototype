@@ -1,0 +1,99 @@
+---
+{
+  "title": "Faculty and principal’s message | S.M. Lohia Junior College",
+  "description": "Departments and teaching staff at Sou. S.M. Lohia Junior College, Kolhapur, with the principal’s message. Names, qualifications and portraits are being supplied by the college office.",
+  "mode": "info",
+  "nav": "faculty"
+}
+---
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="page-head__inner">
+      <p class="eyebrow">Faculty</p>
+      <h1>The people who teach here.</h1>
+      <p class="page-head__standfirst">Eight departments, one principal. This directory is built and waiting for the college’s own names, qualifications and portraits — nothing has been invented to fill it.</p>
+      <div class="page-head__meta">
+        <span><span class="dot dot--blue" aria-hidden="true"></span> 8 departments listed</span>
+        <span><span class="dot dot--ochre" aria-hidden="true"></span> Details to be supplied</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="info-layout">
+      <div class="info-main">
+
+        <section aria-labelledby="principal-title">
+          <p class="eyebrow">01 — Principal’s message</p>
+          <div class="split mt-2">
+            <div class="split__media split__media--portrait">{{PRINCIPAL_PORTRAIT}}</div>
+            <div class="split__body">
+              <p class="eyebrow eyebrow--bare">From the Principal’s desk</p>
+              <h2 class="section-title" id="principal-title">A message for parents and students.</h2>
+              <p class="lead"><span class="tbc">Message to be provided</span></p>
+              <p>The principal’s welcome note will be published here, in the college’s own words, once supplied by the office.</p>
+              <p class="caption">{{SITE_NAME}} · {{SOCIETY}}</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="departments-title">
+          <div class="block__head">
+            <div>
+              <p class="eyebrow">02 — Departments</p>
+              <h2 class="block__title mt-2" id="departments-title">Teaching staff</h2>
+            </div>
+            <span class="tag tag--sample">Content slots</span>
+          </div>
+
+          <p class="caption">Names, qualifications and experience are marked <span class="tbc">To be provided</span> until the college supplies them. Portraits are designed to sit in the same frame at 3:4.</p>
+
+          <div class="faculty-grid mt-2">
+            {{FACULTY_CARDS}}
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="faculty-note-title">
+          <div class="card card--blue">
+            <p class="card__label">For the college office</p>
+            <h2 class="card__title" id="faculty-note-title">How to publish the real directory</h2>
+            <p>Each card is one entry in <code>content/faculty.json</code>. Add the name, qualification, experience and a portrait at 600 × 800 px (WebP) in <code>assets/img/web/</code>, then rebuild. Nothing else on the page needs editing.</p>
+            <p class="caption">The principal’s message uses the same file. Until then, the page states plainly that the content is pending rather than publishing invented names.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="Faculty help">
+        <div class="help-card">
+          <p class="eyebrow eyebrow--cream">Contact a department</p>
+          <h2>Ask the office for a teacher.</h2>
+          <p>Subject teachers can be reached through the college office during working hours.</p>
+          <a class="phone" href="tel:{{PHONE_HREF}}">{{PHONE}}</a>
+          <a class="btn btn--ochre" href="contact.html">Contact the college</a>
+        </div>
+
+        <div class="card">
+          <p class="card__label">Subjects taught</p>
+          <h2 class="card__title">Across the streams</h2>
+          <ul class="checklist">
+            <li><span class="dot dot--ochre" aria-hidden="true"></span><span>Physics, Chemistry, Biology, Mathematics</span></li>
+            <li><span class="dot dot--ochre" aria-hidden="true"></span><span>Accountancy, Economics, Commerce</span></li>
+            <li><span class="dot dot--ochre" aria-hidden="true"></span><span>English and the second languages</span></li>
+            <li><span class="dot dot--ochre" aria-hidden="true"></span><span>MCVC vocational instruction</span></li>
+          </ul>
+          <a class="link-arrow" href="academics.html">Academics</a>
+        </div>
+
+        <div class="card card--tint">
+          <p class="card__label">Numbers</p>
+          <h2 class="card__title">23 students to every teacher</h2>
+          <p>The college’s published student–teacher ratio, across sixteen divisions.</p>
+          <a class="link-arrow" href="about.html">About the college</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

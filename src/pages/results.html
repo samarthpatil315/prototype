@@ -1,0 +1,157 @@
+---
+{
+  "title": "Results archive — HSC toppers and pass percentages | S.M. Lohia Junior College",
+  "description": "Filter HSC results by year and stream: toppers and percentages for Science, Commerce and Arts, including Sharvari Vijay Potdar (88.00%, 2026) and Akolkar Madhura Rajendra (91.69%, 2019). HSC pass percentages as verified.",
+  "mode": "info",
+  "nav": "results"
+}
+---
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="page-head__inner">
+      <p class="eyebrow">Results archive</p>
+      <h1>Toppers by year, stream and name.</h1>
+      <p class="page-head__standfirst">A filterable record of HSC toppers, plus the college’s pass percentages per stream as they are verified from the board gazette. If a figure is missing, it is marked — not estimated.</p>
+      <div class="page-head__meta">
+        <span><span class="dot dot--blue" aria-hidden="true"></span> Verified entries only</span>
+        <span><span class="dot dot--green" aria-hidden="true"></span> 2010 · 2019 · 2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="info-layout">
+      <div class="info-main">
+
+        <section aria-labelledby="toppers-table-title">
+          <div class="block__head">
+            <div>
+              <p class="eyebrow">01 — Toppers</p>
+              <h2 class="block__title mt-2" id="toppers-table-title">The record</h2>
+            </div>
+            <span class="caption" data-results-count aria-live="polite"></span>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter results">
+            <div class="filters__group">
+              <label class="field__label" for="filter-year">Year</label>
+              <select class="select" id="filter-year" style="min-width:132px">
+                <option value="all">All years</option>
+                {{RESULT_YEARS}}
+              </select>
+            </div>
+            <div class="filters__group">
+              <label class="field__label" for="filter-stream">Stream</label>
+              <select class="select" id="filter-stream" style="min-width:150px">
+                <option value="all">All streams</option>
+                {{RESULT_STREAMS}}
+              </select>
+            </div>
+            <div class="filters__group">
+              <label class="field__label" for="filter-name">Topper name</label>
+              <input class="input" id="filter-name" type="search" placeholder="Search a name" style="min-width:200px">
+            </div>
+            <button type="button" class="chip" data-results-reset>Reset</button>
+          </div>
+
+          <div class="table-wrap mt-2">
+            <table class="table" data-results-table>
+              <caption>Only entries verified by the college office are listed. Rows marked “to be provided” will be filled as records arrive.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col">Stream</th>
+                  <th scope="col">Topper</th>
+                  <th scope="col">Percentage</th>
+                  <th scope="col">Distinction</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{RESULTS_ROWS}}
+              </tbody>
+            </table>
+          </div>
+          <p class="empty-state" data-results-empty hidden>No records match those filters. <button type="button" class="text-link" data-results-reset>Reset the filters</button>.</p>
+        </section>
+
+        <section class="block" aria-labelledby="pass-title">
+          <div>
+            <p class="eyebrow">02 — Pass percentages</p>
+            <h2 class="block__title mt-2" id="pass-title">HSC pass percentage by stream</h2>
+            <p class="caption mt-1">As declared in the board’s result gazette. The office publishes these only once the gazette is in hand.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <caption>HSC pass percentage — Sou. S.M. Lohia Junior College.</caption>
+              <thead>
+                <tr><th scope="col">Year</th><th scope="col">Stream</th><th scope="col">Pass %</th><th scope="col">Note</th></tr>
+              </thead>
+              <tbody>
+                {{PASS_RATE_ROWS}}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>Why so many blanks?</strong>
+            <p>This prototype does not invent examination data. Each “to be provided” cell is a slot for the office to fill from the board gazette — the archive is built to hold the full record once it is supplied.</p>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="names-title">
+          <div>
+            <p class="eyebrow">03 — In context</p>
+            <h2 class="block__title mt-2" id="names-title">The names on the record</h2>
+          </div>
+          <div class="grid-3">
+            <div class="card card--blue">
+              <p class="card__label">Science · 2026</p>
+              <h3 class="card__title">Sharvari Vijay Potdar</h3>
+              <p class="serif" style="font-size:2rem;color:var(--blue)">88.00%</p>
+              <p>Science topper of the 2026 HSC batch.</p>
+            </div>
+            <div class="card card--ochre">
+              <p class="card__label">Science · 2019</p>
+              <h3 class="card__title">Akolkar Madhura Rajendra</h3>
+              <p class="serif" style="font-size:2rem;color:var(--blue)">91.69%</p>
+              <p>Science topper, HSC 2019.</p>
+            </div>
+            <div class="card card--green">
+              <p class="card__label">Arts · 2010</p>
+              <h3 class="card__title">Swaroopa Barve</h3>
+              <p class="caption">Percentage not recorded</p>
+              <p>Arts state topper, HSC 2010.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="Results help">
+        <div class="help-card">
+          <p class="eyebrow eyebrow--cream">Need a marksheet?</p>
+          <h2>Duplicate documents come from the board.</h2>
+          <p>The college can issue a bonafide certificate and guidance; the marksheet itself is issued by the Maharashtra State Board.</p>
+          <a class="phone" href="tel:{{PHONE_HREF}}">{{PHONE}}</a>
+          <a class="btn btn--ochre" href="contact.html">Contact the office</a>
+        </div>
+
+        <div class="card">
+          <p class="card__label">Also see</p>
+          <h2 class="card__title">Achievements</h2>
+          <p>Toppers, alumni spotlights and the college’s sports record on one page.</p>
+          <a class="link-arrow" href="achievements.html">Open achievements</a>
+        </div>
+
+        <div class="card card--tint">
+          <p class="card__label">For the office</p>
+          <h2 class="card__title">Adding a result</h2>
+          <p>Results are stored in <code>content/results.json</code>. Add the year, stream, name, percentage and distinction; the page filters update automatically on the next build.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,138 @@
+# Optional content manager (Decap CMS).
+# Staff can edit notices, results, the calendar and faculty from a phone at /admin.
+# Requires Netlify Identity + Git Gateway (or a GitHub OAuth backend) — see README.
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/img/uploads"
+public_folder: "/assets/img/uploads"
+
+site_url: https://sm-lohia-junior-college.netlify.app
+
+collections:
+  - name: notices
+    label: Notice board
+    label_singular: Notice
+    files:
+      - name: notices
+        label: All notices
+        file: content/notices.json
+        fields:
+          - label: Notices (newest first)
+            name: notices
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+              - { label: Category, name: category, widget: select, options: [Urgent, Admission, Exam, Event, General] }
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text, required: false }
+              - { label: PDF path, name: file, widget: string, required: false, hint: "e.g. assets/downloads/notice-exam-timetable.pdf" }
+              - { label: File details, name: pages, widget: string, required: false, hint: "e.g. 1 page · 60 KB" }
+              - { label: Sample content, name: demo, widget: boolean, required: false, default: false }
+
+  - name: results
+    label: Results
+    files:
+      - name: results
+        label: Toppers & pass percentages
+        file: content/results.json
+        fields:
+          - label: Toppers
+            name: toppers
+            widget: list
+            summary: "{{fields.year}} · {{fields.stream}} — {{fields.name}}"
+            fields:
+              - { label: Year, name: year, widget: number, value_type: int }
+              - { label: Stream, name: stream, widget: select, options: [Science, Commerce, Arts, MCVC] }
+              - { label: Name, name: name, widget: string, hint: "Use [TO BE PROVIDED] until verified" }
+              - { label: Percentage, name: percentage, widget: number, value_type: float, required: false }
+              - { label: Distinction, name: distinction, widget: string, required: false }
+              - { label: Verified, name: published, widget: boolean, default: true }
+          - label: Pass percentages
+            name: pass_rates
+            widget: list
+            summary: "{{fields.year}} · {{fields.stream}}"
+            fields:
+              - { label: Year, name: year, widget: number, value_type: int }
+              - { label: Stream, name: stream, widget: select, options: [Science, Commerce, Arts, MCVC] }
+              - { label: Pass %, name: pass, widget: string }
+              - { label: Note, name: note, widget: string, required: false }
+
+  - name: events
+    label: Events calendar
+    files:
+      - name: events
+        label: Academic calendar
+        file: content/events.json
+        fields:
+          - label: Months
+            name: months
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Month, name: month, widget: string, hint: "YYYY-MM" }
+              - { label: Display label, name: label, widget: string }
+              - label: Events
+                name: events
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Date (leave empty if unconfirmed), name: date, widget: datetime, required: false, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+                  - { label: Kind, name: kind, widget: select, options: [Exam, PTM, Sports, Cultural, Admission, Holiday, General] }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Detail, name: detail, widget: string, required: false }
+
+  - name: faculty
+    label: Faculty
+    files:
+      - name: faculty
+        label: Departments & principal
+        file: content/faculty.json
+        fields:
+          - label: Principal
+            name: principal
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Qualification, name: qualification, widget: string }
+              - { label: Message, name: message, widget: text }
+              - { label: Portrait, name: photo, widget: image, required: false }
+          - label: Faculty
+            name: faculty
+            widget: list
+            summary: "{{fields.department}}"
+            fields:
+              - { label: Department, name: department, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Qualification, name: qualification, widget: string }
+              - { label: Experience, name: experience, widget: string, required: false }
+              - { label: Portrait, name: photo, widget: image, required: false }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Phone, address, forms
+        file: content/site.json
+        fields:
+          - { label: College name, name: name, widget: string }
+          - { label: Short name, name: shortName, widget: string }
+          - { label: Managing society, name: society, widget: string }
+          - label: Address
+            name: address
+            widget: object
+            fields:
+              - { label: Line 1, name: line1, widget: string }
+              - { label: Line 2, name: line2, widget: string }
+              - { label: City, name: city, widget: string }
+              - { label: State, name: state, widget: string }
+              - { label: PIN, name: pin, widget: string }
+              - { label: Country, name: country, widget: string }
+          - { label: Phone (display), name: phone, widget: string }
+          - { label: Phone (tel: link), name: phoneHref, widget: string }
+          - { label: WhatsApp number, name: whatsappNumber, widget: string, required: false, hint: "Digits with country code, e.g. 9198xxxxxxxx. Leave empty to open WhatsApp's share sheet." }
+          - { label: Formspree endpoint, name: formspreeEndpoint, widget: string, required: false, hint: "https://formspree.io/f/xxxxxxx" }
+          - { label: Admission year, name: admissionYear, widget: string }

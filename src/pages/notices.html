@@ -1,0 +1,104 @@
+---
+{
+  "title": "Notice board — exam, event and admission notices | S.M. Lohia Junior College",
+  "description": "The digital notice board of Sou. S.M. Lohia Junior College, Kolhapur: exam timetables, admission rounds, events and urgent circulars, newest first, with PDF downloads.",
+  "mode": "info",
+  "nav": "notices"
+}
+---
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="page-head__inner">
+      <p class="eyebrow">Notice board</p>
+      <h1>Everything the office posts, newest first.</h1>
+      <p class="page-head__standfirst">Exam timetables, CAP rounds, events and urgent circulars. Filter by category or search the titles. Every notice carries its PDF where one exists.</p>
+      <div class="page-head__meta">
+        <span><span class="dot dot--blue" aria-hidden="true"></span> {{NOTICE_COUNT}} notices on the board</span>
+        <span><span class="dot dot--green" aria-hidden="true"></span> Updated by the college office</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="info-layout">
+      <div class="info-main">
+        <div class="callout">
+          <strong>Sample content.</strong>
+          <p>These entries demonstrate the board and its PDF downloads. The college office replaces them from a phone or desktop — see the note at the bottom of this page.</p>
+        </div>
+
+        <section aria-labelledby="board-title">
+          <div class="block__head">
+            <h2 class="block__title" id="board-title">Latest notices</h2>
+            <span class="caption" data-notice-count aria-live="polite">{{NOTICE_COUNT}} notices</span>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter notices">
+            <div class="filters__group">
+              <p class="field__label" id="filter-cat-label">Category</p>
+              <div class="chips" role="group" aria-labelledby="filter-cat-label">
+                <button type="button" class="chip" data-notice-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-notice-filter="admission" aria-pressed="false">Admission</button>
+                <button type="button" class="chip" data-notice-filter="exam" aria-pressed="false">Exam</button>
+                <button type="button" class="chip" data-notice-filter="event" aria-pressed="false">Event</button>
+                <button type="button" class="chip" data-notice-filter="general" aria-pressed="false">General</button>
+                <button type="button" class="chip" data-notice-filter="urgent" aria-pressed="false">Urgent</button>
+              </div>
+            </div>
+            <div class="filters__group">
+              <label class="field__label" for="notice-search">Search titles</label>
+              <input class="input" id="notice-search" type="search" placeholder="e.g. timetable, scholarship" style="min-width:220px">
+            </div>
+          </div>
+
+          {{NOTICE_LIST}}
+          <p class="empty-state" data-notice-empty hidden>No notices match that filter. <button type="button" class="text-link" onclick="var i=document.getElementById('notice-search'); if(i){i.value='';i.dispatchEvent(new Event('input'));} var a=document.querySelector('[data-notice-filter=all]'); if(a){a.click();}">Clear filters</button>.</p>
+        </section>
+
+        <section class="block" aria-labelledby="how-title">
+          <div class="card card--blue">
+            <p class="card__label">For staff</p>
+            <h2 class="card__title" id="how-title">Posting a notice takes one file.</h2>
+            <p>Notices live in <code>content/notices.json</code>. Add an entry with a date, category, title and summary, put the PDF in <code>assets/downloads/</code>, and rebuild the site. On a phone, edit the file in the GitHub app and the site rebuilds on the next deploy — no CMS login, no HTML.</p>
+            <p class="caption">Categories in use: Admission, Exam, Event, General, Urgent.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="Notice board help">
+        <div class="help-card">
+          <p class="eyebrow eyebrow--cream">Missed something?</p>
+          <h2>Notices are also on the office board.</h2>
+          <p>Not every circular is scanned immediately. For anything time-critical, call the office.</p>
+          <a class="phone" href="tel:{{PHONE_HREF}}">{{PHONE}}</a>
+          <a class="btn btn--ochre" href="contact.html">Contact the office</a>
+        </div>
+
+        <div class="card">
+          <p class="card__label">Categories</p>
+          <h2 class="card__title">What each tag means</h2>
+          <ul class="stack-sm">
+            <li><span class="tag tag--urgent">Urgent</span> <span class="caption">Action needed within days</span></li>
+            <li><span class="tag tag--admission">Admission</span> <span class="caption">CAP rounds, documents, cut-offs</span></li>
+            <li><span class="tag tag--exam">Exam</span> <span class="caption">Timetables, results, practicals</span></li>
+            <li><span class="tag tag--event">Event</span> <span class="caption">Festivals, sports, PTMs</span></li>
+            <li><span class="tag tag--general">General</span> <span class="caption">Everything else</span></li>
+          </ul>
+        </div>
+
+        <div class="card card--tint">
+          <p class="card__label">Also useful</p>
+          <h2 class="card__title">Results and calendar</h2>
+          <p>Toppers and HSC pass percentages have their own archive; event dates have their own calendar.</p>
+          <div class="stack-sm">
+            <a class="link-arrow" href="results.html">Results archive</a>
+            <a class="link-arrow" href="events.html">Events calendar</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

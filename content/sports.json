@@ -1,0 +1,24 @@
+{
+  "_note": "Sports honours timeline. Add one entry per year/period. `level` is School, District, State, National or International.",
+  "national_selections": "100+",
+  "timeline": [
+    {
+      "period": "Over 30 consecutive years",
+      "sport": "Hockey",
+      "level": "State",
+      "result": "Students selected for state-level hockey teams every year, without a break."
+    },
+    {
+      "period": "2009–2011",
+      "sport": "Hockey",
+      "level": "State",
+      "result": "Hat-trick champions — three consecutive state titles."
+    },
+    {
+      "period": "Running record",
+      "sport": "Multiple",
+      "level": "National",
+      "result": "More than 100 students selected for national-level competitions."
+    }
+  ]
+}
